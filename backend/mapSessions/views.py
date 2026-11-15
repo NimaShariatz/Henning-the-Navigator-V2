@@ -288,7 +288,7 @@ class GetAllInfo(APIView):
   permission_classes = [permissions.AllowAny]
 
   # Purpose: Returns every point type plus map and session info in one request
-  # Input: GET /api/mapSessions/MapSession/<username>/<slug>/allpoints/
+  # Input: GET /api/mapSessions/MapSession/<username>/<slug>/allpointsdata/
   # Output: { waypoints, texts, frontlines, targets, map_selected, sessionInfo }
   def get(self, request, username, slug):
     session = get_object_or_404(MapSession, user__username=username, slug=slug)

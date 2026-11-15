@@ -11,7 +11,7 @@ urlpatterns = [
   path('MapSession/<str:username>/<slug:slug>/texts/', TextListView.as_view()),
   path('MapSession/<str:username>/<slug:slug>/texts/<int:local_id>/', TextDetailView.as_view()),
   path('MapSession/<str:username>/<slug:slug>/frontlines/', FrontlineListView.as_view()),
-  path('MapSession/<str:username>/<slug:slug>/allsessiondata/', GetAllInfo.as_view()),
+  path('MapSession/<str:username>/<slug:slug>/allpointsdata/', GetAllInfo.as_view()),
   path('MapSession/<str:username>/<slug:slug>/import/', SessionImportView.as_view()),
   path('MapSession/<str:username>/<slug:slug>/version/', SessionVersionView.as_view()),
 ]

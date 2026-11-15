@@ -87,7 +87,7 @@ export async function GetAllData(
   slug: string,
 ): Promise<AllSessionInfo> {
   const response = await api.get(
-    `/api/mapSessions/MapSession/${username}/${slug}/allsessiondata/`,
+    `/api/mapSessions/MapSession/${username}/${slug}/allpointsdata/`,
   );
   return response.data;
 }
