@@ -14,7 +14,6 @@ function Home() {
 
   return (
     <>
-      <link rel="canonical" href="https://www.henningthenavigator.ca/" />
       <Menu />
 
       <div className={styles.homeHennContainer}>

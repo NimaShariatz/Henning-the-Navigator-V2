@@ -103,8 +103,8 @@ The `chmod` is needed because files uploaded from Windows can arrive unreadable 
 Create `/etc/nginx/sites-available/henning`:
 ```nginx
 server {
-    listen 80;
-    server_name henningthenavigator.ca www.henningthenavigator.ca;
+    server_name www.henningthenavigator.ca;
+
     root /var/www/henning;
     index index.html;
 
@@ -116,6 +116,30 @@ server {
     location /static/ { alias /srv/henning/backend/staticfiles/; }
     location /assets/ { expires 1y; add_header Cache-Control "public, immutable"; }
     location / { try_files $uri /index.html; }
+
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/henningthenavigator.ca/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/henningthenavigator.ca/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+}
+
+server {
+    listen 80;
+    server_name henningthenavigator.ca www.henningthenavigator.ca;
+    return 301 https://www.henningthenavigator.ca$request_uri;
+}
+
+server {
+    listen 443 ssl;
+    server_name henningthenavigator.ca;
+
+    ssl_certificate /etc/letsencrypt/live/henningthenavigator.ca/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/henningthenavigator.ca/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    return 301 https://www.henningthenavigator.ca$request_uri;
 }
 ```
 ```bash
