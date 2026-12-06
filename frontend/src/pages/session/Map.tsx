@@ -290,7 +290,7 @@ function Map({
           ))}
         </Instances>
 
-        <Segments limit={MAX_WAYPOINTS - 1} lineWidth={2}>
+        <Segments limit={MAX_WAYPOINTS - 1} lineWidth={4}>
           {' '}
           {/* 
             not using drei line with waypoints.map because of draw calls. 
