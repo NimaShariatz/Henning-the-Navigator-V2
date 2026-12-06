@@ -34,6 +34,7 @@ import {
   TARGET_OPTION_KEYS,
   WAYPOINT_OPTION_KEYS,
   WAYPOINT_COLORS,
+  WAYPOINT_COLOR_BACKGROUNDS,
   MAX_WAYPOINTS,
   MAX_FRONTLINES,
 } from '../../constants';
@@ -347,7 +348,13 @@ function Map({
                   position={[midX, 1.25 * MapScaleAdjustment[sessionMap], midY]}
                   zIndexRange={[0.5, 0]}
                 >
-                  <div className={styles.waypointInfoContainer}>
+                  <div
+                    className={styles.waypointInfoContainer}
+                    style={{
+                      backgroundColor:
+                        WAYPOINT_COLOR_BACKGROUNDS[nextPoint.type],
+                    }}
+                  >
                     <p>
                       {distance}&nbsp;{isKilometers ? 'km' : 'mi'} at {heading}°
                     </p>

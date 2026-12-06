@@ -59,8 +59,8 @@
 
 .waypointInfoContainer {
   font-weight: 600;
-  opacity: 0.6;
-  background-color: var(--darkBG_1);
+  opacity: 0.9;
+  background-color: #145d0d;
   padding-inline: 0.5rem;
   border-radius: 3px;
 }

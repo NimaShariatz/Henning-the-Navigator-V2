@@ -201,6 +201,13 @@ export const WAYPOINT_COLORS: Record<string, string> = {
   egressPoint: '#2ee31e',
 };
 
+export const WAYPOINT_COLOR_BACKGROUNDS: Record<string, string> = {
+  startPoint: '#006387',
+  ingressPoint: '#775d00',
+  targetPoint: '#690000',
+  egressPoint: '#086000',
+};
+
 export const DEFAULT_COLORSELECT_OPTIONS: Record<string, string> = {
   redTarget: '#b91515',
   blueTarget: '#1058a4',
